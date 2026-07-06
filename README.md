@@ -1,6 +1,147 @@
 # KOL Influencer Marketing Skills
 
-中文 | [English](#english)
+English | [中文](#中文)
+
+Agent skills for KOL / influencer marketing workflows. The repository follows a `baoyu-skills`-style structure and also supports Codex project-level discovery through `.agents/skills`.
+
+## Available Skills
+
+| Skill | Purpose |
+|-------|---------|
+| `kol-keyword-generator` | Generates short-tail KOL discovery keywords from product, ICP, competitors, and target platforms. |
+| `kol-pricing-estimator` | Estimates influencer collaboration pricing with transparent Agent assumptions, versioned models, and reusable case logs. |
+
+## Repository Layout
+
+```text
+skills/
+├── kol-keyword-generator/
+└── kol-pricing-estimator/
+
+.agents/skills/
+├── kol-keyword-generator -> ../../skills/kol-keyword-generator
+└── kol-pricing-estimator -> ../../skills/kol-pricing-estimator
+```
+
+`skills/` is the canonical source for publishing and reuse. `.agents/skills/` exposes the same skills for Codex project-level discovery.
+
+## Installation and Usage
+
+### Option 1: Use This Repository Directly
+
+Clone the repository and open Codex in the project directory. Codex can discover the skills from `.agents/skills`.
+
+```bash
+git clone <this-repo-url>
+cd kol-influencer-marketing-skills
+```
+
+Then mention the skill by name:
+
+```text
+Use kol-keyword-generator to generate YouTube, X, TikTok, and Instagram KOL search keywords for this product...
+```
+
+```text
+Use kol-pricing-estimator to estimate a reasonable YouTube sponsorship price from these recent video views...
+```
+
+### Option 2: Install Into Another Codex Project
+
+To use these skills in another project, copy or symlink the skill directories into that project's `.agents/skills/` directory:
+
+```bash
+mkdir -p /path/to/your-project/.agents/skills
+ln -s /path/to/kol-influencer-marketing-skills/skills/kol-keyword-generator \
+  /path/to/your-project/.agents/skills/kol-keyword-generator
+ln -s /path/to/kol-influencer-marketing-skills/skills/kol-pricing-estimator \
+  /path/to/your-project/.agents/skills/kol-pricing-estimator
+```
+
+If symlinks are not suitable for your environment, copy the directories:
+
+```bash
+cp -R skills/kol-keyword-generator /path/to/your-project/.agents/skills/
+cp -R skills/kol-pricing-estimator /path/to/your-project/.agents/skills/
+```
+
+### Option 3: Plugin-Style Registration
+
+`.claude-plugin/marketplace.json` registers both canonical skill directories:
+
+```text
+./skills/kol-keyword-generator
+./skills/kol-pricing-estimator
+```
+
+Agent runtimes that support plugin marketplace manifests can read skills from this file.
+
+## Examples
+
+### Keyword Generation
+
+Example input:
+
+```text
+Product: AI product photography tool for ecommerce sellers
+ICP: Amazon and Shopify sellers who need better listing images
+Platforms: YouTube, X, TikTok, Instagram
+Competitors: Photoroom, Glorify, Claid.ai, PicCopilot
+Output: 10 short-tail keywords per type per platform
+```
+
+The skill outputs platform-specific keyword tables, recommended search priority, negative keywords, and assumptions.
+
+### Pricing Estimate
+
+Example input:
+
+```text
+Platform: YouTube
+Content type: dedicated tutorial
+Recent relevant views: 12000, 9800, 15100, 8700, 10200
+Product: ecommerce AI image tool
+Value per signup: 25 USD
+Known competitor history: mentioned Photoroom in one review
+```
+
+The skill outputs a recommended price range, formula, assumptions, calculation steps, confidence, risks, and a structured case log.
+
+## Pricing Model Notes
+
+`kol-pricing-estimator` is Agent-only in v1. It does not include a calculator script because CTR assumptions, signup conversion rates, vertical-fit coefficients, and competitor-promotion coefficients are expected to evolve.
+
+Default reference formula:
+
+```text
+estimated signups = relevant effective views × offsite CTR × signup conversion rate × vertical fit coefficient × competitor promotion coefficient
+price upper bound = estimated signups × value per signup
+```
+
+Every estimate should include a `modelVersion` and case log. Later, real campaign results can be added to fields such as `actualSignups`, `actualCpa`, and `actualRevenue` to calibrate future pricing models.
+
+## Limitations
+
+- v1 does not automatically scrape YouTube, X, TikTok, Instagram, or other platforms.
+- v1 does not include a hardcoded pricing calculator script.
+- Inputs such as recent views, content relevance, and campaign outcomes must be provided by the user or gathered separately.
+
+## Development Verification
+
+Run these checks after changes:
+
+```bash
+python3 -m json.tool .claude-plugin/marketplace.json >/dev/null
+test "$(readlink .agents/skills/kol-keyword-generator)" = "../../skills/kol-keyword-generator"
+test "$(readlink .agents/skills/kol-pricing-estimator)" = "../../skills/kol-pricing-estimator"
+find skills -name SKILL.md -print
+rg -n "references/" skills/*/SKILL.md
+test ! -d skills/kol-pricing-estimator/scripts
+```
+
+---
+
+## 中文
 
 面向 KOL / influencer marketing 工作流的 Agent skills 仓库，参考 `baoyu-skills` 的目录组织方式，同时支持 Codex 项目级 `.agents/skills` 发现。
 
@@ -143,147 +284,6 @@ Known competitor history: mentioned Photoroom in one review
 ## 开发验证
 
 修改后可以运行：
-
-```bash
-python3 -m json.tool .claude-plugin/marketplace.json >/dev/null
-test "$(readlink .agents/skills/kol-keyword-generator)" = "../../skills/kol-keyword-generator"
-test "$(readlink .agents/skills/kol-pricing-estimator)" = "../../skills/kol-pricing-estimator"
-find skills -name SKILL.md -print
-rg -n "references/" skills/*/SKILL.md
-test ! -d skills/kol-pricing-estimator/scripts
-```
-
----
-
-## English
-
-Agent skills for KOL / influencer marketing workflows. The repository follows a `baoyu-skills`-style structure and also supports Codex project-level discovery through `.agents/skills`.
-
-## Available Skills
-
-| Skill | Purpose |
-|-------|---------|
-| `kol-keyword-generator` | Generates short-tail KOL discovery keywords from product, ICP, competitors, and target platforms. |
-| `kol-pricing-estimator` | Estimates influencer collaboration pricing with transparent Agent assumptions, versioned models, and reusable case logs. |
-
-## Repository Layout
-
-```text
-skills/
-├── kol-keyword-generator/
-└── kol-pricing-estimator/
-
-.agents/skills/
-├── kol-keyword-generator -> ../../skills/kol-keyword-generator
-└── kol-pricing-estimator -> ../../skills/kol-pricing-estimator
-```
-
-`skills/` is the canonical source for publishing and reuse. `.agents/skills/` exposes the same skills for Codex project-level discovery.
-
-## Installation and Usage
-
-### Option 1: Use This Repository Directly
-
-Clone the repository and open Codex in the project directory. Codex can discover the skills from `.agents/skills`.
-
-```bash
-git clone <this-repo-url>
-cd kol-influencer-marketing-skills
-```
-
-Then mention the skill by name:
-
-```text
-Use kol-keyword-generator to generate YouTube, X, TikTok, and Instagram KOL search keywords for this product...
-```
-
-```text
-Use kol-pricing-estimator to estimate a reasonable YouTube sponsorship price from these recent video views...
-```
-
-### Option 2: Install Into Another Codex Project
-
-To use these skills in another project, copy or symlink the skill directories into that project's `.agents/skills/` directory:
-
-```bash
-mkdir -p /path/to/your-project/.agents/skills
-ln -s /path/to/kol-influencer-marketing-skills/skills/kol-keyword-generator \
-  /path/to/your-project/.agents/skills/kol-keyword-generator
-ln -s /path/to/kol-influencer-marketing-skills/skills/kol-pricing-estimator \
-  /path/to/your-project/.agents/skills/kol-pricing-estimator
-```
-
-If symlinks are not suitable for your environment, copy the directories:
-
-```bash
-cp -R skills/kol-keyword-generator /path/to/your-project/.agents/skills/
-cp -R skills/kol-pricing-estimator /path/to/your-project/.agents/skills/
-```
-
-### Option 3: Plugin-Style Registration
-
-`.claude-plugin/marketplace.json` registers both canonical skill directories:
-
-```text
-./skills/kol-keyword-generator
-./skills/kol-pricing-estimator
-```
-
-Agent runtimes that support plugin marketplace manifests can read skills from this file.
-
-## Examples
-
-### Keyword Generation
-
-Example input:
-
-```text
-Product: AI product photography tool for ecommerce sellers
-ICP: Amazon and Shopify sellers who need better listing images
-Platforms: YouTube, X, TikTok, Instagram
-Competitors: Photoroom, Glorify, Claid.ai, PicCopilot
-Output: 10 short-tail keywords per type per platform
-```
-
-The skill outputs platform-specific keyword tables, recommended search priority, negative keywords, and assumptions.
-
-### Pricing Estimate
-
-Example input:
-
-```text
-Platform: YouTube
-Content type: dedicated tutorial
-Recent relevant views: 12000, 9800, 15100, 8700, 10200
-Product: ecommerce AI image tool
-Value per signup: 25 USD
-Known competitor history: mentioned Photoroom in one review
-```
-
-The skill outputs a recommended price range, formula, assumptions, calculation steps, confidence, risks, and a structured case log.
-
-## Pricing Model Notes
-
-`kol-pricing-estimator` is Agent-only in v1. It does not include a calculator script because CTR assumptions, signup conversion rates, vertical-fit coefficients, and competitor-promotion coefficients are expected to evolve.
-
-Default reference formula:
-
-```text
-estimated signups = relevant effective views × offsite CTR × signup conversion rate × vertical fit coefficient × competitor promotion coefficient
-price upper bound = estimated signups × value per signup
-```
-
-Every estimate should include a `modelVersion` and case log. Later, real campaign results can be added to fields such as `actualSignups`, `actualCpa`, and `actualRevenue` to calibrate future pricing models.
-
-## Limitations
-
-- v1 does not automatically scrape YouTube, X, TikTok, Instagram, or other platforms.
-- v1 does not include a hardcoded pricing calculator script.
-- Inputs such as recent views, content relevance, and campaign outcomes must be provided by the user or gathered separately.
-
-## Development Verification
-
-Run these checks after changes:
 
 ```bash
 python3 -m json.tool .claude-plugin/marketplace.json >/dev/null
