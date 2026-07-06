@@ -1,0 +1,23 @@
+{
+  "name": "kol-influencer-marketing-skills",
+  "owner": {
+    "name": "KOL Influencer Marketing Skills",
+    "email": ""
+  },
+  "metadata": {
+    "description": "Agent skills for KOL discovery keyword generation and influencer pricing estimation",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "kol-influencer-marketing-skills",
+      "description": "KOL discovery keyword generation and influencer pricing estimation skills",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/kol-keyword-generator",
+        "./skills/kol-pricing-estimator"
+      ]
+    }
+  ]
+}
