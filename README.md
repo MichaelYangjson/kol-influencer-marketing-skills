@@ -110,6 +110,8 @@ The skill outputs a recommended price range, formula, assumptions, calculation s
 
 For TikTok estimates, use a short video within 1 minute by default. The baseline offsite CTR is `0.2%` (`0.002`), so 10,000 effective views produce about 20 landing visits before signup conversion.
 
+Recommended quote upper bound is capped at `400 USD` by default, even when the formula produces a higher theoretical value. The skill should still show the uncapped formula result when it matters.
+
 ## Pricing Model Notes
 
 `kol-pricing-estimator` is Agent-only in v1. It does not include a calculator script because CTR assumptions, signup conversion rates, vertical-fit coefficients, and competitor-promotion coefficients are expected to evolve.
@@ -122,6 +124,8 @@ price upper bound = estimated signups × target CPA per acquired user
 ```
 
 Every estimate should include a `modelVersion` and case log. If target CPA per acquired user is not provided, the default is `25 USD`. Later, real campaign results can be added to fields such as `actualSignups`, `actualCpa`, and `actualRevenue` to calibrate future pricing models.
+
+Default recommended quote cap: `400 USD`.
 
 Default deliverable assumptions:
 
@@ -273,6 +277,8 @@ Known competitor history: mentioned Photoroom in one review
 
 如果估算 TikTok 报价，默认内容规格是 1 分钟以内短视频。基准站外点击率使用 `0.2%`（`0.002`），所以 10,000 有效 views 约对应 20 次落地页访问，再进入注册转化计算。
 
+默认推荐报价上限不超过 `400 USD`。即使公式算出的理论报价更高，也要展示未封顶结果，并把最终推荐上限控制在 `400 USD` 以内，除非用户明确覆盖该限制。
+
 ## 报价模型说明
 
 `kol-pricing-estimator` v1 是纯 Agent skill，不包含报价脚本。原因是 CTR、注册转化率、垂直领域系数、竞品推广系数等假设仍需要通过实际投放结果持续校准。
@@ -285,6 +291,8 @@ Known competitor history: mentioned Photoroom in one review
 ```
 
 每次报价都应输出 `modelVersion` 和 case log。如果没有提前提供单用户目标获客成本，默认使用 `25 USD`。后续可以把真实投放结果补充到 `actualSignups`、`actualCpa`、`actualRevenue` 等字段，用于优化模型。
+
+默认推荐报价封顶：`400 USD`。
 
 默认内容规格：
 

@@ -1,7 +1,7 @@
 ---
 name: kol-pricing-estimator
 description: Estimates reasonable KOL or influencer collaboration pricing with transparent Agent assumptions, versioned pricing models, and reusable case logs. Use when evaluating YouTube, TikTok, X, Instagram, or similar creator sponsorship quotes.
-version: 0.1.1
+version: 0.1.2
 ---
 
 # KOL 网红报价估算
@@ -32,7 +32,7 @@ Check EXTEND.md in priority order — the first one found wins:
 
 If none found, use documented defaults from `references/pricing-models.md` and `references/platform-benchmarks.md`. The default target CPA per acquired user is `25 USD`.
 
-Supported preference keys: `currency`, `target_cpa_per_acquired_user`, `value_per_signup`, `preferred_model_version`, `platform_benchmarks`, `coefficient_guidance`, `default_safety_margin`.
+Supported preference keys: `currency`, `target_cpa_per_acquired_user`, `value_per_signup`, `max_recommended_price`, `preferred_model_version`, `platform_benchmarks`, `coefficient_guidance`, `default_safety_margin`.
 
 ## Workflow
 
@@ -47,6 +47,7 @@ Collect:
 - Which content is relevant and why
 - Product category and target ICP
 - Target CPA per acquired user, also accepted as value per signup; default to `25 USD` if not provided
+- Maximum recommended quote cap; default to `400 USD`
 - Known competitor or adjacent product promotion history
 - Offsite click-through rate assumption, if known
 - Signup conversion rate assumption, if known
@@ -71,6 +72,7 @@ estimatedSignups =
   × competitorPromotionCoefficient
 
 priceUpperBound = estimatedSignups × targetCpaPerAcquiredUser
+recommendedUpperBound = min(priceUpperBound, maxRecommendedPrice)
 ```
 
 Adjust assumptions when the user's actual data is stronger than the defaults. Explain each adjustment.
@@ -103,7 +105,8 @@ Do the arithmetic directly in the response. Show each calculation step with numb
 
 Use a practical recommendation range:
 
-- Upper bound: `priceUpperBound`
+- Formula upper bound: `priceUpperBound`
+- Recommended upper bound: `recommendedUpperBound`, capped at `400 USD` by default
 - Suggested range: apply safety margin or negotiation discount when appropriate
 - Confidence: `low`, `medium`, or `high`
 
@@ -130,6 +133,7 @@ Before responding, verify:
 
 - No hidden formula changes: the formula or model version is named.
 - Target CPA per acquired user is present; if absent, the default `25 USD` is clearly labeled.
+- Recommended quote does not exceed the default `400 USD` cap unless the user explicitly overrides it.
 - Content duration assumptions are visible: YouTube around 5 minutes, TikTok within 1 minute, unless user-provided terms differ.
 - Every coefficient and conversion rate has a reason.
 - Defaults are labeled as defaults.

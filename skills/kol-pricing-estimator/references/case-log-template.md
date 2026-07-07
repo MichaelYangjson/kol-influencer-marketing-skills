@@ -19,8 +19,10 @@ Every pricing estimate should include a case log block. This makes later model e
   "targetCpaPerAcquiredUser": 25,
   "valuePerSignup": 25,
   "currency": "USD",
+  "maxRecommendedPrice": 400,
   "estimatedSignups": 14.4,
   "priceUpperBound": 360,
+  "recommendedUpperBound": 360,
   "recommendedPriceRange": [250, 360],
   "confidence": "medium",
   "actualSignups": null,
@@ -43,7 +45,9 @@ Every pricing estimate should include a case log block. This makes later model e
 | `signupConversionRate` | Decimal format, e.g. `0.06` for 6%. |
 | `targetCpaPerAcquiredUser` | Maximum acceptable cost per acquired user. Default to `25` USD when missing. |
 | `valuePerSignup` | Backward-compatible alias for `targetCpaPerAcquiredUser`. |
+| `maxRecommendedPrice` | Quote cap. Default to `400` USD unless explicitly overridden. |
 | `estimatedSignups` | Result of the model formula. |
 | `priceUpperBound` | Result of `estimatedSignups × targetCpaPerAcquiredUser`. |
+| `recommendedUpperBound` | Result of `min(priceUpperBound, maxRecommendedPrice)`. |
 | `actualSignups` | Keep `null` until real campaign data exists. |
 | `actualCpa` | Keep `null` until real campaign data exists. |

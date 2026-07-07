@@ -15,9 +15,15 @@ estimatedSignups =
   × competitorPromotionCoefficient
 
 priceUpperBound = estimatedSignups × targetCpaPerAcquiredUser
+recommendedUpperBound = min(priceUpperBound, maxRecommendedPrice)
 ```
 
 `targetCpaPerAcquiredUser` is the primary field name. `valuePerSignup` is kept as a backward-compatible alias. If the user does not provide either value, default to `25 USD` and label it as a default.
+
+Default cap:
+
+- `maxRecommendedPrice = 400 USD`
+- Always show the uncapped formula result when useful, but the recommended quote upper bound must not exceed `400 USD` unless the user explicitly overrides the cap.
 
 Always record the deliverable content spec used for the quote. Defaults:
 
@@ -36,6 +42,7 @@ Always record the deliverable content spec used for the quote. Defaults:
 | `competitorPromotionCoefficient` | Multiplier for proven ability to promote comparable products. |
 | `targetCpaPerAcquiredUser` | Maximum acceptable cost per acquired user. Default: `25 USD` when not provided. |
 | `valuePerSignup` | Backward-compatible alias for `targetCpaPerAcquiredUser`. |
+| `maxRecommendedPrice` | Default quote cap. Use `400 USD` unless the user explicitly overrides it. |
 
 ## Amazon/Ecommerce AI Reference Scenario
 

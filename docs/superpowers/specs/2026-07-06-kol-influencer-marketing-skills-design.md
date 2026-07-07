@@ -151,7 +151,10 @@ estimatedSignups =
   × competitorPromotionCoefficient
 
 priceUpperBound = estimatedSignups × valuePerSignup
+recommendedUpperBound = min(priceUpperBound, maxRecommendedPrice)
 ```
+
+Default `maxRecommendedPrice`: `400 USD`. The skill should show the formula result when useful, but the final recommended quote upper bound must not exceed `400 USD` unless the user explicitly overrides the cap.
 
 The provided Amazon/ecommerce AI example should be included as a reference scenario, not as the only supported industry:
 
@@ -211,8 +214,10 @@ Each pricing estimate should include a reusable case log block, suitable for sav
   "verticalFitCoefficient": 1.0,
   "competitorPromotionCoefficient": 1.0,
   "valuePerSignup": 25,
+  "maxRecommendedPrice": 400,
   "estimatedSignups": 14.4,
   "priceUpperBound": 360,
+  "recommendedUpperBound": 360,
   "recommendedPriceRange": [250, 360],
   "confidence": "medium",
   "actualSignups": null,
