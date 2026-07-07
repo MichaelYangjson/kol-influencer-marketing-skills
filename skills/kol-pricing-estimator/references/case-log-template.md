@@ -7,6 +7,7 @@ Every pricing estimate should include a case log block. This makes later model e
   "modelVersion": "v0.1-agent-estimate",
   "platform": "youtube",
   "contentType": "dedicated_tutorial",
+  "deliverableContentSpec": "about 5 minutes",
   "creator": null,
   "viewsSample": [12000, 9800, 15100],
   "effectiveViews": 12000,
@@ -15,6 +16,7 @@ Every pricing estimate should include a case log block. This makes later model e
   "signupConversionRate": 0.06,
   "verticalFitCoefficient": 1.0,
   "competitorPromotionCoefficient": 1.0,
+  "targetCpaPerAcquiredUser": 25,
   "valuePerSignup": 25,
   "currency": "USD",
   "estimatedSignups": 14.4,
@@ -34,11 +36,14 @@ Every pricing estimate should include a case log block. This makes later model e
 |-------|-------------|
 | `modelVersion` | Must be present. |
 | `platform` | Must match the discussed platform. |
+| `deliverableContentSpec` | Content duration or format used for the quote. Defaults: YouTube about 5 minutes; TikTok within 1 minute. |
 | `viewsSample` | Include all relevant view samples used. |
 | `effectiveViews` | Must match the calculation. |
 | `offsiteCtr` | Decimal format, e.g. `0.02` for 2%. |
 | `signupConversionRate` | Decimal format, e.g. `0.06` for 6%. |
+| `targetCpaPerAcquiredUser` | Maximum acceptable cost per acquired user. Default to `25` USD when missing. |
+| `valuePerSignup` | Backward-compatible alias for `targetCpaPerAcquiredUser`. |
 | `estimatedSignups` | Result of the model formula. |
-| `priceUpperBound` | Result of `estimatedSignups × valuePerSignup`. |
+| `priceUpperBound` | Result of `estimatedSignups × targetCpaPerAcquiredUser`. |
 | `actualSignups` | Keep `null` until real campaign data exists. |
 | `actualCpa` | Keep `null` until real campaign data exists. |

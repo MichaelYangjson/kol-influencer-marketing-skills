@@ -164,8 +164,13 @@ The provided Amazon/ecommerce AI example should be included as a reference scena
 - Platform baseline examples:
   - YouTube dedicated tutorial: CTR `2%`, signup conversion `6%`
   - YouTube integration: CTR `2%`, signup conversion `5%`
-  - TikTok short video: CTR `0.5%`, signup conversion `4%`
+  - TikTok short video: CTR `0.2%`, signup conversion `4%`
   - X post/thread: CTR `2%`, signup conversion `5%`
+
+Default deliverable assumptions:
+
+- YouTube sponsored/tutorial content: about 5 minutes.
+- TikTok short video: within 1 minute.
 
 These values are defaults for reasoning, not permanent truth. The Agent must adjust them when user-provided data or campaign context justifies a different assumption.
 

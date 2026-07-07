@@ -1,12 +1,12 @@
 ---
 name: kol-pricing-estimator
 description: Estimates reasonable KOL or influencer collaboration pricing with transparent Agent assumptions, versioned pricing models, and reusable case logs. Use when evaluating YouTube, TikTok, X, Instagram, or similar creator sponsorship quotes.
-version: 0.1.0
+version: 0.1.1
 ---
 
 # KOL 网红报价估算
 
-根据创作者近期相关内容表现、平台、内容类型、受众匹配、竞品推广记录和转化假设，估算合理合作报价区间。
+根据创作者近期相关内容表现、平台、内容类型、受众匹配、竞品推广记录、转化假设和单个用户目标获客成本，估算合理合作报价区间。
 
 本 skill 第一版是纯 Agent 估算，不使用脚本。不要把公式或比例视为固定真理；必须输出假设、计算过程和 case log，方便后续用真实投放结果优化模型。
 
@@ -30,9 +30,9 @@ Check EXTEND.md in priority order — the first one found wins:
 | 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/kol-influencer-marketing-skills/kol-pricing-estimator/EXTEND.md` | XDG |
 | 3 | `$HOME/.kol-influencer-marketing-skills/kol-pricing-estimator/EXTEND.md` | User home |
 
-If none found, use documented defaults from `references/pricing-models.md` and `references/platform-benchmarks.md`.
+If none found, use documented defaults from `references/pricing-models.md` and `references/platform-benchmarks.md`. The default target CPA per acquired user is `25 USD`.
 
-Supported preference keys: `currency`, `value_per_signup`, `preferred_model_version`, `platform_benchmarks`, `coefficient_guidance`, `default_safety_margin`.
+Supported preference keys: `currency`, `target_cpa_per_acquired_user`, `value_per_signup`, `preferred_model_version`, `platform_benchmarks`, `coefficient_guidance`, `default_safety_margin`.
 
 ## Workflow
 
@@ -42,18 +42,19 @@ Collect:
 
 - Platform
 - Content type
+- Deliverable duration or format; default assumptions are YouTube around 5 minutes and TikTok within 1 minute
 - Recent relevant content views, ideally latest 10 comparable posts/videos
 - Which content is relevant and why
 - Product category and target ICP
+- Target CPA per acquired user, also accepted as value per signup; default to `25 USD` if not provided
 - Known competitor or adjacent product promotion history
 - Offsite click-through rate assumption, if known
 - Signup conversion rate assumption, if known
 - Vertical fit coefficient, if known
 - Competitor promotion coefficient, if known
-- Value per signup or target CPA
 - Optional currency, negotiation safety margin, and campaign goal
 
-If inputs are incomplete, proceed with labeled defaults only when the missing values are not critical. Ask for more information when views, platform, or value per signup are missing.
+If inputs are incomplete, proceed with labeled defaults only when the missing values are not critical. Ask for more information when views or platform are missing. If target CPA per acquired user is missing, use the labeled default `25 USD` instead of asking, unless the user explicitly requires a precise budget model.
 
 ### Step 2: Select Pricing Model
 
@@ -69,10 +70,11 @@ estimatedSignups =
   × verticalFitCoefficient
   × competitorPromotionCoefficient
 
-priceUpperBound = estimatedSignups × valuePerSignup
+priceUpperBound = estimatedSignups × targetCpaPerAcquiredUser
 ```
 
 Adjust assumptions when the user's actual data is stronger than the defaults. Explain each adjustment.
+Treat `valuePerSignup` as a backward-compatible alias for `targetCpaPerAcquiredUser`.
 
 ### Step 3: Choose Effective Views
 
@@ -89,6 +91,7 @@ Read [references/platform-benchmarks.md](references/platform-benchmarks.md).
 
 For each parameter, state:
 
+- Deliverable content spec used for the quote, such as YouTube about 5 minutes or TikTok within 1 minute
 - Value used
 - Source: user-provided, EXTEND.md, platform baseline, or Agent judgment
 - Reason for using it
@@ -126,6 +129,8 @@ Use [references/output-template.md](references/output-template.md). Include:
 Before responding, verify:
 
 - No hidden formula changes: the formula or model version is named.
+- Target CPA per acquired user is present; if absent, the default `25 USD` is clearly labeled.
+- Content duration assumptions are visible: YouTube around 5 minutes, TikTok within 1 minute, unless user-provided terms differ.
 - Every coefficient and conversion rate has a reason.
 - Defaults are labeled as defaults.
 - The calculation is arithmetically consistent.

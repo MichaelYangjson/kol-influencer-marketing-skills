@@ -15,8 +15,10 @@ Use this structure for the final answer.
 |-------|-------|
 | Platform |  |
 | Content Type |  |
+| Deliverable Duration / Format |  |
 | Relevant Views |  |
 | Product / ICP |  |
+| Target CPA Per Acquired User |  |
 | Competitor Promotion Evidence |  |
 
 ## 使用模型
@@ -32,19 +34,20 @@ estimatedSignups =
   × verticalFitCoefficient
   × competitorPromotionCoefficient
 
-priceUpperBound = estimatedSignups × valuePerSignup
+priceUpperBound = estimatedSignups × targetCpaPerAcquiredUser
 ```
 
 ## 参数假设
 
 | Parameter | Value | Source | Reason |
 |-----------|-------|--------|--------|
+| deliverableContentSpec |  |  | YouTube default is about 5 minutes; TikTok default is within 1 minute |
 | effectiveRelevantViews |  |  |  |
 | offsiteCtr |  |  |  |
 | signupConversionRate |  |  |  |
 | verticalFitCoefficient |  |  |  |
 | competitorPromotionCoefficient |  |  |  |
-| valuePerSignup |  |  |  |
+| targetCpaPerAcquiredUser | 25 USD | default unless user-provided | Single acquired-user CPA used to calculate the upper bound |
 
 ## 计算过程
 
@@ -68,6 +71,7 @@ recommendedPriceRange = ...
   "modelVersion": "v0.1-agent-estimate",
   "platform": "",
   "contentType": "",
+  "deliverableContentSpec": "",
   "creator": null,
   "viewsSample": [],
   "effectiveViews": 0,
@@ -76,7 +80,8 @@ recommendedPriceRange = ...
   "signupConversionRate": 0,
   "verticalFitCoefficient": 1,
   "competitorPromotionCoefficient": 1,
-  "valuePerSignup": 0,
+  "targetCpaPerAcquiredUser": 25,
+  "valuePerSignup": 25,
   "currency": "USD",
   "estimatedSignups": 0,
   "priceUpperBound": 0,

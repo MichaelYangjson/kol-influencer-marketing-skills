@@ -14,19 +14,28 @@ estimatedSignups =
   × verticalFitCoefficient
   × competitorPromotionCoefficient
 
-priceUpperBound = estimatedSignups × valuePerSignup
+priceUpperBound = estimatedSignups × targetCpaPerAcquiredUser
 ```
+
+`targetCpaPerAcquiredUser` is the primary field name. `valuePerSignup` is kept as a backward-compatible alias. If the user does not provide either value, default to `25 USD` and label it as a default.
+
+Always record the deliverable content spec used for the quote. Defaults:
+
+- YouTube sponsored/tutorial content: about 5 minutes.
+- TikTok short video: within 1 minute.
 
 ## Parameter Definitions
 
 | Field | Meaning |
 |-------|---------|
 | `effectiveRelevantViews` | Views from comparable, relevant recent content. Prefer median when multiple samples exist. |
+| `deliverableContentSpec` | Content duration or format used for pricing. Defaults: YouTube about 5 minutes; TikTok within 1 minute. |
 | `offsiteCtr` | Estimated share of viewers who click from the platform to the product site or landing page. |
 | `signupConversionRate` | Estimated share of offsite visitors who register or convert. |
 | `verticalFitCoefficient` | Multiplier for audience and category match. |
 | `competitorPromotionCoefficient` | Multiplier for proven ability to promote comparable products. |
-| `valuePerSignup` | Maximum acceptable value per estimated registration or target CPA. |
+| `targetCpaPerAcquiredUser` | Maximum acceptable cost per acquired user. Default: `25 USD` when not provided. |
+| `valuePerSignup` | Backward-compatible alias for `targetCpaPerAcquiredUser`. |
 
 ## Amazon/Ecommerce AI Reference Scenario
 

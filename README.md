@@ -43,7 +43,7 @@ Use kol-keyword-generator to generate YouTube, X, TikTok, and Instagram KOL sear
 ```
 
 ```text
-Use kol-pricing-estimator to estimate a reasonable YouTube sponsorship price from these recent video views...
+Use kol-pricing-estimator to estimate a reasonable YouTube sponsorship price from these recent video views, using 25 USD as the target CPA per acquired user...
 ```
 
 ### Option 2: Install Into Another Codex Project
@@ -99,13 +99,16 @@ Example input:
 ```text
 Platform: YouTube
 Content type: dedicated tutorial
+Deliverable: about 5 minutes
 Recent relevant views: 12000, 9800, 15100, 8700, 10200
 Product: ecommerce AI image tool
-Value per signup: 25 USD
+Target CPA per acquired user: 25 USD
 Known competitor history: mentioned Photoroom in one review
 ```
 
 The skill outputs a recommended price range, formula, assumptions, calculation steps, confidence, risks, and a structured case log.
+
+For TikTok estimates, use a short video within 1 minute by default. The baseline offsite CTR is `0.2%` (`0.002`), so 10,000 effective views produce about 20 landing visits before signup conversion.
 
 ## Pricing Model Notes
 
@@ -115,10 +118,15 @@ Default reference formula:
 
 ```text
 estimated signups = relevant effective views × offsite CTR × signup conversion rate × vertical fit coefficient × competitor promotion coefficient
-price upper bound = estimated signups × value per signup
+price upper bound = estimated signups × target CPA per acquired user
 ```
 
-Every estimate should include a `modelVersion` and case log. Later, real campaign results can be added to fields such as `actualSignups`, `actualCpa`, and `actualRevenue` to calibrate future pricing models.
+Every estimate should include a `modelVersion` and case log. If target CPA per acquired user is not provided, the default is `25 USD`. Later, real campaign results can be added to fields such as `actualSignups`, `actualCpa`, and `actualRevenue` to calibrate future pricing models.
+
+Default deliverable assumptions:
+
+- YouTube sponsored/tutorial content: about 5 minutes.
+- TikTok short video: within 1 minute.
 
 ## Limitations
 
@@ -184,7 +192,7 @@ Use kol-keyword-generator to generate YouTube, X, TikTok, and Instagram KOL sear
 ```
 
 ```text
-Use kol-pricing-estimator to estimate a reasonable YouTube sponsorship price from these recent video views...
+Use kol-pricing-estimator to estimate a reasonable YouTube sponsorship price from these recent video views, using 25 USD as the target CPA per acquired user...
 ```
 
 ### 方式二：安装到其他 Codex 项目
@@ -246,9 +254,10 @@ Output: 10 short-tail keywords per type per platform
 ```text
 Platform: YouTube
 Content type: dedicated tutorial
+Deliverable: about 5 minutes
 Recent relevant views: 12000, 9800, 15100, 8700, 10200
 Product: ecommerce AI image tool
-Value per signup: 25 USD
+Target CPA per acquired user: 25 USD
 Known competitor history: mentioned Photoroom in one review
 ```
 
@@ -262,6 +271,8 @@ Known competitor history: mentioned Photoroom in one review
 - 置信度和风险说明
 - 可保存的 case log
 
+如果估算 TikTok 报价，默认内容规格是 1 分钟以内短视频。基准站外点击率使用 `0.2%`（`0.002`），所以 10,000 有效 views 约对应 20 次落地页访问，再进入注册转化计算。
+
 ## 报价模型说明
 
 `kol-pricing-estimator` v1 是纯 Agent skill，不包含报价脚本。原因是 CTR、注册转化率、垂直领域系数、竞品推广系数等假设仍需要通过实际投放结果持续校准。
@@ -270,10 +281,15 @@ Known competitor history: mentioned Photoroom in one review
 
 ```text
 预估注册数 = 相关内容有效观看量 × 站外点击率 × 注册转化率 × 垂直领域系数 × 竞品推广系数
-合理报价上限 = 预估注册数 × 单注册价值
+合理报价上限 = 预估注册数 × 单用户目标获客成本
 ```
 
-每次报价都应输出 `modelVersion` 和 case log。后续可以把真实投放结果补充到 `actualSignups`、`actualCpa`、`actualRevenue` 等字段，用于优化模型。
+每次报价都应输出 `modelVersion` 和 case log。如果没有提前提供单用户目标获客成本，默认使用 `25 USD`。后续可以把真实投放结果补充到 `actualSignups`、`actualCpa`、`actualRevenue` 等字段，用于优化模型。
+
+默认内容规格：
+
+- YouTube 赞助/教程内容：约 5 分钟。
+- TikTok 短视频：1 分钟以内。
 
 ## 限制
 
